@@ -1,0 +1,171 @@
+/* ── Shared scene pieces ─────────────────────────── */
+.frame-pillars .pillar { position: absolute; top: 0; height: 100%; width: auto; filter: drop-shadow(0 0 24px rgba(40, 20, 5, 0.45)); }
+.pillar--left { left: -1.5vw; }
+.pillar--right { right: -1.5vw; }
+@media (orientation: portrait) {
+  .pillar--left { left: -9vh; }
+  .pillar--right { right: -9vh; }
+}
+
+.sun-bloom {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 45% 40% at 50% 46%, rgba(255, 228, 170, 0.55), transparent 70%);
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+@keyframes breathe { from { opacity: 0.6; } to { opacity: 1; } }
+.cinematic-bars { position: absolute; inset: 0; pointer-events: none; z-index: 20;
+  background: linear-gradient(#000 0 12%, transparent 12% 88%, #000 88%); }
+
+.halo { position: absolute; inset: -30% -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 246, 228, 0.82), rgba(255, 240, 214, 0.5) 45%, transparent 72%); }
+
+.eyebrow { font-family: var(--caps); font-size: clamp(0.72rem, 1.6vw, 0.95rem); letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-deep); }
+
+/* ── 1. Welcome ──────────────────────────────────── */
+.welcome-copy {
+  position: absolute; left: 50%; top: max(17vh, 120px); translate: -50% 0; z-index: 8;
+  width: min(86vw, 760px); text-align: center; display: grid; justify-items: center; gap: 0.6rem;
+}
+.display-title {
+  font-family: var(--serif); font-weight: 500; color: var(--maroon-deep);
+  font-size: clamp(2.2rem, 6.4vw, 4.6rem); line-height: 1.02; letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px rgba(255, 244, 222, 0.8);
+}
+.subtitle { font-style: italic; font-size: clamp(1.05rem, 2.2vw, 1.45rem); color: #5a2a18; }
+
+/* ── 2. Royal entrance ──────────────────────────── */
+.door-stage { position: absolute; inset: 0; z-index: 4; transform-origin: 50% 55%; }
+.doors { position: absolute; inset: 0; display: flex; perspective: 1800px; perspective-origin: 50% 50%; }
+.door { position: relative; width: 50%; height: 100%; transform-style: preserve-3d; backface-visibility: hidden; box-shadow: 0 0 60px rgba(0, 0, 0, 0.5); }
+.door picture { display: block; width: 100%; height: 100%; }
+.door img { width: 100%; height: 100%; object-fit: cover; }
+.door--left { transform-origin: 0 50%; }
+.door--left img { object-position: 100% 50%; }
+.door--right { transform-origin: 100% 50%; }
+.door--right img { object-position: 0 50%; }
+.door__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.75)); }
+.door--right .door__shade { background: linear-gradient(270deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.75)); }
+.door-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; translate: -50% 0;
+  background: linear-gradient(transparent, #ffe2a0 20%, #fff6dc 50%, #ffe2a0 80%, transparent); filter: blur(3px); }
+.light-burst { position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 40% 55% at 50% 50%, rgba(255, 246, 214, 0.95), rgba(255, 205, 120, 0.4) 45%, transparent 75%); }
+
+/* ── 3. Invitation card ─────────────────────────── */
+.corner-blooms .bloom { position: absolute; width: clamp(220px, 34vw, 560px); height: auto; }
+.bloom--tl { top: -6vh; left: -7vw; }
+.bloom--tr { top: -6vh; right: -7vw; }
+.leaves .leaf { position: absolute; height: min(72vh, 120vw); width: auto; }
+.leaf--bl { bottom: -14vh; left: -12vh; }
+.leaf--br { bottom: -14vh; right: -12vh; }
+@media (orientation: portrait) {
+  .leaves .leaf { height: 46vh; bottom: -8vh; }
+  .leaf--bl { left: -20vh; }
+  .leaf--br { right: -20vh; }
+}
+.card-wrap { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; padding: 10vh 4vw calc(var(--hud-h) + 3vh); perspective: 1200px; }
+.card {
+  position: relative; text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    linear-gradient(160deg, #fbf4e4, #f3e4c3 60%, #ecd9b2);
+  color: var(--maroon-deep);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 7px #fbf3e1, inset 0 0 0 8.5px var(--gold), inset 0 0 0 12px #fbf3e1, inset 0 0 0 13px rgba(201, 162, 74, 0.6),
+    0 30px 70px rgba(50, 22, 6, 0.4), 0 4px 14px rgba(50, 22, 6, 0.2);
+}
+.card .corner { position: absolute; color: var(--gold); }
+.corner--tl { top: 14px; left: 14px; }
+.corner--tr { top: 14px; right: 14px; }
+.corner--bl { bottom: 14px; left: 14px; }
+.corner--br { bottom: 14px; right: 14px; }
+.card--ivory { width: min(90vw, 500px); padding: clamp(28px, 5vh, 48px) clamp(26px, 6vw, 56px) clamp(26px, 4vh, 40px); display: grid; justify-items: center; gap: 0.35rem; }
+.card__emblem { color: var(--gold-deep); margin-bottom: 0.4rem; }
+.card__blessing { font-size: clamp(1.05rem, 2.6vw, 1.3rem); font-weight: 500; }
+.card__message { font-style: italic; font-size: clamp(1rem, 2.4vw, 1.2rem); color: #6b3a22; max-width: 22em; }
+.name { font-size: clamp(2.6rem, 10vw, 4.3rem); color: var(--maroon); margin-top: 0.2rem; }
+.amp { font-family: var(--script); font-size: clamp(1.8rem, 6vw, 2.6rem); color: var(--gold-deep); line-height: 1; }
+.amp--small { font-size: 1.6rem; }
+
+/* ── 4. Details ─────────────────────────────────── */
+.pond-front .lotus { position: absolute; bottom: calc(var(--hud-h) * 0.2); width: clamp(150px, 22vw, 360px); height: auto; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25)); }
+.lotus--l { left: 1vw; }
+.lotus--r { right: 1vw; }
+.leaf--tr { position: absolute; top: -18vh; right: -14vh; height: 64vh; transform: scale(-1, -1); }
+.details-wrap { position: absolute; z-index: 8; top: 50%; right: max(5vw, 24px); translate: 0 -54%; width: min(540px, 46vw); }
+.card--details { padding: clamp(22px, 4vh, 40px) clamp(22px, 3.4vw, 44px); display: grid; justify-items: center; gap: 0.55rem; background: linear-gradient(160deg, rgba(251, 244, 228, 0.96), rgba(240, 226, 196, 0.95)); }
+.details__title { font-size: clamp(2.1rem, 4.6vw, 3.1rem); color: var(--maroon); }
+.people { display: grid; justify-items: center; gap: 0.15rem; }
+.person__name { font-family: var(--caps); font-size: clamp(0.95rem, 1.8vw, 1.15rem); letter-spacing: 0.06em; color: var(--maroon-deep); }
+.person__parents { font-style: italic; font-size: clamp(0.92rem, 1.6vw, 1.05rem); color: #6b3a22; }
+.details-list { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.7rem; width: 100%; text-align: left; }
+.detail-row { display: grid; grid-template-columns: 26px 1fr; gap: 0.75rem; align-items: start; font-size: clamp(1.02rem, 1.9vw, 1.2rem); font-weight: 500; color: var(--ink); }
+.detail-row__icon { width: 22px; height: 22px; color: var(--gold-deep); margin-top: 2px; }
+.detail-row__sub { display: block; font-weight: 400; font-size: 0.92em; color: #6b3a22; }
+.muted { color: #8b5a3a; font-weight: 400; }
+.details__message { font-style: italic; text-align: center; font-size: clamp(0.98rem, 1.7vw, 1.1rem); color: #6b3a22; margin-top: 0.4rem; }
+@media (orientation: portrait) {
+  .details-wrap { top: auto; right: auto; left: 50%; bottom: calc(var(--hud-h) + 2vh); translate: -50% 0; width: min(92vw, 520px); }
+  .card--details { gap: 0.4rem; }
+  .leaf--tr { display: none; }
+  .scene--details .pond-front .lotus { width: 26vw; bottom: auto; top: 42vh; }
+}
+
+/* ── 5. Venue ───────────────────────────────────── */
+.warm-glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: radial-gradient(ellipse 50% 45% at 50% 52%, rgba(255, 210, 130, 0.7), transparent 70%); }
+.venue-front { transform-origin: 50% 60%; }
+.stand-lamp { position: absolute; bottom: -6vh; height: min(66vh, 90vw); width: auto; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35)); }
+.stand-lamp--l { left: 6vw; }
+.stand-lamp--r { right: 6vw; }
+.venue-front .flicker { top: auto; bottom: calc(-6vh + min(66vh, 90vw) * 0.73); width: min(30vh, 40vw); }
+.flicker--l { left: calc(6vw + min(66vh, 90vw) * 0.171); }
+.flicker--r { left: auto; right: calc(6vw + min(66vh, 90vw) * 0.171); translate: 50% 50%; }
+.curtains .curtain { position: absolute; top: -2vh; height: 106vh; }
+.curtain img { height: 100%; width: auto; filter: drop-shadow(0 0 30px rgba(60, 30, 5, 0.35)); }
+.curtain--left { left: 0; }
+.curtain--right { right: 0; }
+.caption { position: absolute; left: 50%; translate: -50% 0; z-index: 8; text-align: center; width: min(90vw, 760px); display: grid; justify-items: center; gap: 0.3rem; }
+.caption--bottom { bottom: calc(var(--hud-h) + 3vh); }
+.caption--bottom::before { content: ''; position: absolute; inset: -60% -40% -40%; z-index: -1;
+  background: radial-gradient(ellipse at 50% 60%, rgba(40, 16, 4, 0.72), rgba(40, 16, 4, 0.3) 50%, transparent 72%); }
+.caption--bottom .eyebrow { color: var(--gold-light); }
+.caption__script { font-size: clamp(2.2rem, 6vw, 3.8rem); color: #fff3dc; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
+.caption__sub { font-family: var(--caps); letter-spacing: 0.18em; font-size: clamp(0.8rem, 1.6vw, 1rem); color: #f6e6c6; }
+@media (orientation: portrait) {
+  .stand-lamp { height: 40vh; bottom: 8vh; }
+  .venue-front .flicker { bottom: calc(8vh + 40vh * 0.73); }
+  .flicker--l { left: calc(6vw + 40vh * 0.171); }
+  .flicker--r { right: calc(6vw + 40vh * 0.171); }
+}
+
+/* ── 6. Couple ──────────────────────────────────── */
+.couple-layer .couple { position: absolute; bottom: -1vh; left: 56%; translate: -50% 0; height: min(70vh, 130vw); width: auto; filter: drop-shadow(0 0 30px rgba(255, 210, 160, 0.35)); }
+@media (orientation: portrait) { .couple-layer .couple { left: 50%; } }
+.caption--top { top: max(7vh, 56px); width: min(94vw, 1100px); }
+.caption--top::before { content: ''; position: absolute; inset: -50% -30%; z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(255, 238, 222, 0.7), transparent 68%); }
+.caption__line { font-style: italic; font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: #5a1f22; }
+.caption__names { font-size: clamp(2.2rem, 5.4vw, 4.2rem); color: var(--maroon); }
+.dusk-glow { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(to top, rgba(60, 20, 30, 0.28), transparent 35%); }
+
+/* ── 7. Save the date ───────────────────────────── */
+.std-copy { position: absolute; left: 50%; top: max(12vh, 70px); translate: -50% 0; z-index: 8; text-align: center; width: min(92vw, 820px); display: grid; justify-items: center; gap: 0.45rem; }
+.std__heading { font-size: clamp(3.4rem, 11vw, 7.2rem); color: var(--maroon); text-shadow: 0 2px 20px rgba(255, 244, 222, 0.9); }
+.std__icon svg { width: 34px; height: 34px; color: var(--maroon); }
+.std__names { font-family: var(--caps); font-size: clamp(1.1rem, 2.6vw, 1.6rem); letter-spacing: 0.14em; color: var(--maroon-deep); }
+.std__date { font-family: var(--caps); font-size: clamp(1.3rem, 3.2vw, 2.1rem); letter-spacing: 0.08em; color: #5a1f22; }
+
+/* ── 8. Closing ─────────────────────────────────── */
+.closing-copy { position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; text-align: center; gap: 0.6rem; padding: 6vh 6vw calc(var(--hud-h) + 4vh); color: #f6e6c6; }
+.elephant { width: clamp(170px, 26vw, 250px); height: auto; margin-bottom: 0.4rem; filter: drop-shadow(0 0 12px rgba(233, 196, 106, 0.35)); }
+.closing__message { font-size: clamp(1.4rem, 3.4vw, 2.1rem); max-width: 18em; line-height: 1.25; }
+.closing__names { font-size: clamp(2.6rem, 8vw, 4.8rem); color: var(--gold-light); text-shadow: 0 0 24px rgba(233, 196, 106, 0.35); }
+.closing__signoff { font-style: italic; font-size: 1.15rem; color: #e8d4ad; }
+.closing__hashtag { font-family: var(--caps); letter-spacing: 0.14em; color: var(--gold-light); }
+.closing__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.8rem; }
+.scene--closing .leaf { filter: brightness(0.7) saturate(0.9); height: min(58vh, 100vw); }
+@media (orientation: portrait) {
+  .scene--closing .leaf { height: 40vh; bottom: -10vh; }
+}
