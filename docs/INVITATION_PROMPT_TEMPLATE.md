@@ -123,6 +123,7 @@ and how to check it myself.
 ---
 
 ### Tips for best results
+- **Best quality:** first make the artwork with `docs/IMAGE_GENERATION_PROMPT.md` in ChatGPT, then attach those images here and add: *"Use my attached images as the artwork (file names match public/assets); don't generate or draw new ones."*
 - A storyboard with one panel per scene (like the one used for this project) gives the most accurate result.
 - If you want a specific person's look kept consistent (e.g. the couple), say so in "Must include". AI image credits on the connected generator help a lot here.
 - To reuse this project's code as the starting point instead of building from scratch, add: *"Start from the akankshk08/wanwan repository and re-theme it."*
